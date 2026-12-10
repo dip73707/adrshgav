@@ -1,0 +1,17 @@
+.photos-page { min-height: 100vh; padding: clamp(18px, 4vw, 48px); box-sizing: border-box; background: #f5f8f5; color: #173956; }
+.photos-page-header { position: relative; display: flex; align-items: center; gap: 18px; max-width: 1180px; margin: 0 auto 22px; padding: 28px; border: 1px solid #e2ebe4; border-radius: 18px; background: linear-gradient(110deg, #eaf5e9, #fff 75%); box-shadow: 0 5px 18px #163b2b0c; }
+.photos-back { position: absolute; top: 16px; left: 18px; display: inline-flex; align-items: center; gap: 6px; color: #27734d; font-size: 13px; font-weight: 700; text-decoration: none; }
+.photos-back:hover { text-decoration: underline; }
+.photos-page-icon { display: grid; place-items: center; width: 58px; height: 58px; flex: 0 0 auto; margin-top: 14px; border-radius: 16px; background: #087543; color: #fff; }
+.photos-page-icon svg { width: 27px; height: 27px; }
+.photos-page-header p { margin: 12px 0 3px; color: #43845e; font-size: 12px; font-weight: 800; }
+.photos-page-header h1 { margin: 0; color: #075b3b; font-size: clamp(26px, 4vw, 38px); }
+.photos-page-header small { display: block; margin-top: 5px; color: #657b70; font-size: 13px; }
+.photos-page-header > b { margin-left: auto; align-self: flex-end; padding: 8px 13px; border-radius: 20px; background: #fff; color: #27734d; font-size: 13px; white-space: nowrap; }
+.photos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto; }
+.photos-grid-item { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #e1eae4; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px #163b2b0a; }
+.photos-grid-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s ease; }
+.photos-grid-item:hover img { transform: scale(1.035); }
+.photos-grid-item figcaption { padding: 10px 13px; color: #315c48; font-size: 13px; font-weight: 700; }
+@media (max-width: 850px) { .photos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 560px) { .photos-page { padding: 12px; }.photos-page-header { gap: 12px; padding: 22px 14px 18px; }.photos-page-icon { width: 44px; height: 44px; border-radius: 12px; }.photos-page-icon svg { width: 22px; height: 22px; }.photos-page-header small { max-width: 220px; font-size: 11px; }.photos-page-header > b { position: absolute; right: 12px; bottom: 12px; padding: 6px 9px; font-size: 11px; }.photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }.photos-grid-item figcaption { padding: 8px; font-size: 11px; } }

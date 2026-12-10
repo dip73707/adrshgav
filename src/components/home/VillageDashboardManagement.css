@@ -1,0 +1,34 @@
+.village-dashboard-management { --village-green:#087543; --village-ink:#173956; --village-muted:#607087; padding:clamp(16px,2.3vw,25px); border:1px solid #dce9df; border-radius:17px; background:#fff; box-shadow:0 5px 20px #18364a12; color:var(--village-ink); font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif; }
+.village-dashboard-management * { box-sizing:border-box; }
+.village-dashboard-management .vdm-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+.village-dashboard-management .vdm-title { display:flex; align-items:center; gap:12px; }
+.village-dashboard-management .vdm-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:#eaf6e8; color:var(--village-green); }
+.village-dashboard-management h2 { margin:0; color:var(--village-green); font-size:clamp(19px,2vw,25px); }
+.village-dashboard-management .vdm-title p { margin:4px 0 0; color:var(--village-muted); font-size:12px; }
+.village-dashboard-management button { font:inherit; }
+.village-dashboard-management .vdm-actions { display:flex; gap:8px; align-items:center; }
+.village-dashboard-management .vdm-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 12px; border:1px solid #dce9df; border-radius:8px; background:#fff; color:var(--village-green); font-size:12px; font-weight:800; cursor:pointer; }
+.village-dashboard-management .vdm-btn.primary { border-color:transparent; background:var(--village-green); color:#fff; }
+.village-dashboard-management .vdm-btn.danger { border-color:#f1cfcc; color:#a12c24; }
+.village-dashboard-management .vdm-btn:disabled { opacity:.55; cursor:wait; }
+.village-dashboard-management .vdm-feedback { margin:0 0 12px; padding:10px 12px; border:1px solid #cbe8d1; border-radius:8px; background:#edf8ee; color:var(--village-green); font-size:12px; }
+.village-dashboard-management .vdm-feedback.error { border-color:#f1cfcc; background:#fff0ef; color:#a12c24; }
+.village-dashboard-management .vdm-loading,.village-dashboard-management .vdm-empty { padding:30px 14px; text-align:center; color:var(--village-muted); border:1px dashed #d2e2d6; border-radius:12px; font-size:13px; }
+.village-dashboard-management .vdm-select { min-width:min(280px,100%); height:40px; padding:8px 10px; border:1px solid #cfdad3; border-radius:8px; background:white; color:var(--village-ink); font:inherit; }
+.village-dashboard-management .vdm-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 15px; margin-top:15px; }
+.village-dashboard-management .vdm-form label { display:grid; align-content:start; gap:6px; color:var(--village-ink); font-size:12px; font-weight:700; }
+.village-dashboard-management .vdm-form input,.village-dashboard-management .vdm-form select { width:100%; min-width:0; height:40px; padding:9px 10px; border:1px solid #cfdad3; border-radius:8px; outline-color:var(--village-green); background:#fff; color:var(--village-ink); font:inherit; font-size:13px; font-weight:400; }
+.village-dashboard-management .vdm-form .wide { grid-column:1/-1; }
+.village-dashboard-management .vdm-table-wrap { overflow:auto; border:1px solid #e1ebe4; border-radius:11px; }
+.village-dashboard-management .vdm-table { width:100%; border-collapse:collapse; text-align:left; }
+.village-dashboard-management .vdm-table th { padding:11px 10px; background:#edf6e9; color:var(--village-green); font-size:11px; white-space:nowrap; }
+.village-dashboard-management .vdm-table td { padding:10px; border-top:1px solid #e8efe9; color:var(--village-ink); font-size:12px; vertical-align:middle; }
+.village-dashboard-management .vdm-table td:last-child { white-space:nowrap; }
+.village-dashboard-management .vdm-modal { position:fixed; z-index:1400; inset:0; display:grid; place-items:center; overflow-y:auto; padding:20px; background:#0f263b70; backdrop-filter:blur(5px); }
+.village-dashboard-management .vdm-dialog { position:relative; width:min(660px,100%); max-height:calc(100vh - 40px); overflow:auto; padding:24px; border:1px solid #dce9df; border-radius:16px; background:#fff; box-shadow:0 18px 55px #0b223544; }
+.village-dashboard-management .vdm-dialog h3 { margin:0 0 15px; color:var(--village-ink); }
+.village-dashboard-management .vdm-dialog .vdm-form { margin-top:0; }
+.village-dashboard-management .vdm-dialog-actions { display:flex; justify-content:flex-end; gap:8px; grid-column:1/-1; margin-top:5px; }
+.village-dashboard-management .vdm-status { display:inline-block; padding:4px 8px; border-radius:20px; background:#edf8ee; color:#087543; font-weight:700; }
+.village-dashboard-management .vdm-status.inactive { background:#fff1e6; color:#a14d00; }
+@media(max-width:760px){.village-dashboard-management .vdm-form{grid-template-columns:1fr}.village-dashboard-management .vdm-form .wide,.village-dashboard-management .vdm-dialog-actions{grid-column:auto}.village-dashboard-management .vdm-table-wrap{margin:0 -4px}.village-dashboard-management .vdm-dialog{padding:19px 15px}.village-dashboard-management .vdm-actions{width:100%}.village-dashboard-management .vdm-actions .vdm-btn{flex:1}}
