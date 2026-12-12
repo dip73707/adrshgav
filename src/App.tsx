@@ -10,14 +10,14 @@ import type { AppRole } from "./services/authSession";
 
 function ProtectedRolePage({ role }: { role: AppRole }) {
   const session = getAuthSession();
-  if (!session) return <Navigate to={role === "ADMIN" ? "/admin/login" : "/gram-sevak/login"} replace />;
+  if (!session) return <Navigate to={role === "ADMIN" ? "/admin/login" : "/gramsevak/login"} replace />;
   if (session.role !== role) return <Navigate to={session.role === "ADMIN" ? "/admin" : "/gram-sevak"} replace />;
   return role === "ADMIN" ? <AdminPage session={session} /> : <GramSevakPage session={session} />;
 }
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/notices" element={<NoticesPage />} />
@@ -25,6 +25,7 @@ function App() {
         <Route path="/admin/login" element={<RoleLoginPage role="ADMIN" />} />
         <Route path="/admin" element={<ProtectedRolePage role="ADMIN" />} />
         <Route path="/gram-sevak/login" element={<RoleLoginPage role="GRAM_SEVAK" />} />
+        <Route path="/gramsevak/login" element={<RoleLoginPage role="GRAM_SEVAK" />} />
         <Route path="/gram-sevak" element={<ProtectedRolePage role="GRAM_SEVAK" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

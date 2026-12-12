@@ -5,6 +5,7 @@ import governmentEmblem from "../../assets/egramsuvidha-public-assets/icons/gove
 import egramsuvidhaLogo from "../../assets/egramsuvidha-logo.svg";
 import { useVillageData } from "../home/VillageDataContext";
 import { marathiLocationName, marathiVillageName } from "../../utils/marathiVillageDisplay";
+import { sendGramPanchayatEmail } from "../../services/gramPanchayatEmailApi";
 
 const footerLinks = [
   { label: "मुख्यपृष्ठ", href: "#home" },
@@ -12,8 +13,6 @@ const footerLinks = [
   { label: "सेवा व अर्ज", href: "#apply" },
   { label: "सूचना व संपर्क", href: "#contact" },
   { label: "गोपनीयता धोरण", href: "#privacy" },
-  { label: "प्रशासक लॉगिन", href: "/admin/login" },
-  { label: "ग्रामसेवक लॉगिन", href: "/gram-sevak/login" },
 ];
 
 export default function Footer() {
@@ -23,6 +22,9 @@ export default function Footer() {
   const [emailFormOpen, setEmailFormOpen] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [message, setMessage] = useState("");
+  const [submittingEmail, setSubmittingEmail] = useState(false);
+  const [emailError, setEmailError] = useState("");
+  const [emailSuccess, setEmailSuccess] = useState("");
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -48,12 +50,25 @@ export default function Footer() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [emailFormOpen]);
 
-  const sendEmail = (event: FormEvent<HTMLFormElement>) => {
+  const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = `ग्रामपंचायतीसाठी संदेश - ${senderName.trim()}`;
-    const body = `अर्जदाराचे नाव: ${senderName.trim()}\n\nतपशील:\n${message.trim()}`;
-    window.location.href = `mailto:gram.panchayat@maharashtra.gov.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setEmailFormOpen(false);
+    if (submittingEmail) return;
+    setSubmittingEmail(true);
+    setEmailError("");
+    try {
+      const result = await sendGramPanchayatEmail({ applicantName: senderName.trim(), details: message.trim() });
+      setEmailSuccess(result.message);
+      setSenderName("");
+      setMessage("");
+      window.setTimeout(() => {
+        setEmailFormOpen(false);
+        setEmailSuccess("");
+      }, 2200);
+    } catch (submitError) {
+      setEmailError(submitError instanceof Error ? submitError.message : "ईमेल पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.");
+    } finally {
+      setSubmittingEmail(false);
+    }
   };
 
   const updateMessage = (value: string) => {
@@ -108,16 +123,20 @@ export default function Footer() {
       {emailFormOpen && (
         <div className="email-modal-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setEmailFormOpen(false); }}>
           <section className="email-modal" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
-            <button className="email-modal-close" type="button" onClick={() => setEmailFormOpen(false)} aria-label="बंद करा">×</button>
+            <button className="email-modal-close" type="button" onClick={() => { if (!submittingEmail) { setEmailFormOpen(false); setEmailError(""); setEmailSuccess(""); } }} aria-label="बंद करा" disabled={submittingEmail}>×</button>
             <h2 id="email-modal-title">ग्रामपंचायतीला ईमेल पाठवा</h2>
-            <form onSubmit={sendEmail}>
-              <label htmlFor="sender-name">अर्जदाराचे नाव</label>
-              <input id="sender-name" type="text" value={senderName} onChange={(event) => setSenderName(event.target.value)} required />
-              <label htmlFor="email-message">तपशील</label>
-              <textarea id="email-message" value={message} onChange={(event) => updateMessage(event.target.value)} rows={5} required />
-              <small>{message.trim().split(/\s+/).filter(Boolean).length}/60 शब्द</small>
-              <button className="email-send-button" type="submit">ईमेल पाठवा</button>
-            </form>
+            {emailSuccess ? <p className="email-form-feedback success" role="status">{emailSuccess}</p> : <form onSubmit={(event) => void sendEmail(event)}>
+                <label htmlFor="sender-name">अर्जदाराचे नाव</label>
+                <input id="sender-name" type="text" value={senderName} onChange={(event) => setSenderName(event.target.value)} placeholder="आपले पूर्ण नाव लिहा" maxLength={100} required disabled={submittingEmail} />
+                <label htmlFor="email-message">तपशील</label>
+                <textarea id="email-message" value={message} onChange={(event) => updateMessage(event.target.value)} placeholder="आपला संदेश येथे लिहा" rows={5} maxLength={2000} required disabled={submittingEmail} />
+                <small>{message.trim().split(/\s+/).filter(Boolean).length} / 60 शब्द</small>
+                {emailError && <p className="email-form-feedback error" role="alert">{emailError}</p>}
+                <div className="email-modal-actions">
+                  <button className="email-cancel-button" type="button" onClick={() => { setEmailFormOpen(false); setEmailError(""); }} disabled={submittingEmail}>रद्द करा</button>
+                  <button className="email-send-button" type="submit" disabled={submittingEmail}>{submittingEmail ? "पाठवत आहे…" : "ईमेल पाठवा"}</button>
+                </div>
+              </form>}
           </section>
         </div>
       )}

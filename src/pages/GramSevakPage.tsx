@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { ArrowUpRight, FileText, LogOut, RefreshCw, UsersRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import DevelopmentWorksManagement from "../components/home/DevelopmentWorksManagement";
@@ -43,7 +43,7 @@ export default function GramSevakPage({ session }: GramSevakPageProps) {
 
   const logout = () => {
     clearAuthSession();
-    navigate("/gram-sevak/login", { replace: true });
+    navigate("/gramsevak/login", { replace: true });
   };
 
   return (
@@ -86,3 +86,4 @@ export default function GramSevakPage({ session }: GramSevakPageProps) {
     </main>
   );
 }
+

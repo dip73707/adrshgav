@@ -1,0 +1,16 @@
+.action-mascot-alert { position: fixed; z-index: 1300; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 13px; width: min(370px, calc(100vw - 28px)); min-height: 92px; padding: 15px 38px 15px 14px; border: 1px solid #cde7d3; border-radius: 16px; background: linear-gradient(120deg, #fff, #eff9ef); color: #173956; box-shadow: 0 12px 34px #123b2530; animation: mascot-toast-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.action-mascot-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 27px; height: 27px; border: 0; border-radius: 50%; background: #eaf4ec; color: #42654e; cursor: pointer; }
+.action-mosquito { position: relative; display: block; width: 70px; height: 60px; flex: 0 0 70px; transform-origin: center; animation: mosquito-dance .8s ease-in-out infinite alternate; }
+.action-mosquito i { position: absolute; display: block; }
+.mosquito-body { left: 27px; top: 26px; width: 25px; height: 9px; border: 2px solid #075b3b; border-radius: 80% 45% 45% 80%; background: repeating-linear-gradient(90deg,#087543 0 4px,#d9f0da 4px 7px); transform: rotate(-17deg); }
+.mosquito-head { left: 49px; top: 21px; width: 10px; height: 10px; border-radius: 50%; background: #ff970d; border: 2px solid #075b3b; }
+.mosquito-proboscis { left: 58px; top: 23px; width: 12px; height: 2px; background: #075b3b; transform: rotate(-16deg); transform-origin: left; }
+.mosquito-wing { top: 9px; width: 18px; height: 23px; border: 1.5px solid #42996b; border-radius: 100% 10% 100% 10%; background: #dff5e8c9; transform-origin: bottom right; animation: mosquito-flap .16s ease-in-out infinite alternate; }
+.mosquito-wing-left { left: 28px; transform: rotate(-34deg); }.mosquito-wing-right { left: 40px; transform: scaleX(-1) rotate(-34deg); animation-delay: .08s; }
+.mosquito-leg { top: 33px; width: 17px; height: 2px; background: #075b3b; transform-origin: left; }.mosquito-leg-one { left: 31px; transform: rotate(36deg); }.mosquito-leg-two { left: 39px; transform: rotate(145deg); }.mosquito-leg-three { left: 31px; top: 31px; transform: rotate(95deg); }.mosquito-leg-four { left: 44px; top: 31px; transform: rotate(75deg); }
+.action-mascot-copy { display: grid; gap: 5px; min-width: 0; font-size: 13px; line-height: 1.45; }.action-mascot-copy b { display: flex; align-items: center; gap: 5px; color: #087543; font-size: 14px; }.action-mascot-copy > span { overflow-wrap: anywhere; }
+@keyframes mosquito-flap { from { transform: rotate(-43deg) scaleY(.75); } to { transform: rotate(-20deg) scaleY(1); } }
+@keyframes mosquito-dance { 0% { translate: 0 2px; rotate: -5deg; } 50% { translate: 2px -5px; rotate: 4deg; } 100% { translate: -1px 1px; rotate: -2deg; } }
+@keyframes mascot-toast-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .action-mosquito, .mosquito-wing, .action-mascot-alert { animation: none; } }
+@media (max-width: 480px) { .action-mascot-alert { right: 14px; bottom: 14px; } }

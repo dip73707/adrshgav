@@ -9,10 +9,12 @@
 }
 
 .dashboard {
-  height: 100svh;
-  overflow-y: auto;
+  min-height: 100svh;
+  height: auto;
+  overflow-y: visible;
   overflow-x: hidden;
-  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scroll-snap-type: none;
   scrollbar-color: #087543 #e7eeea;
   background: var(--page);
   color: var(--ink);
@@ -23,11 +25,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100svh;
-  min-height: 0;
-  overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
   background: var(--page);
 }
 
@@ -97,6 +99,15 @@
 .dashboard-panels { display: grid; grid-template-columns: 1.2fr .95fr .95fr; gap: 12px; }
 .dashboard-card { min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 2px 7px #152c4d0e; }
 .card-heading { display: flex; align-items: center; gap: 9px; height: 34px; margin: 0; padding: 0 13px; background: var(--green); color: white; font-size: 14px; font-weight: 800; }
+.dashboard-nav a, .nav-services summary { font-size: 12px; }
+.village-public-strip { font-size: 11px; }
+.village-public-strip strong { font-size: 13px; }
+.dashboard-card .card-heading { font-size: 15px; }
+.notice-list li { font-size: 12px; }
+.notice-list time small { font-size: 10px; }
+.notice-list li > span small { font-size: 10px; }
+.official-list b, .official-list small { font-size: 12px; }
+.links-card a { font-size: 11px; }
 .card-heading > svg { width: 18px; height: 18px; flex: 0 0 auto; }.card-heading small { margin-left: auto; font-size: 10px; font-weight: 600; }
 .notice-list, .official-list { margin: 0; padding: 7px 12px; list-style: none; }
 .notice-list li { display: grid; grid-template-columns: 43px 1fr 12px; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; }.notice-list li:last-child { border: 0; }
@@ -503,6 +514,13 @@
 .email-modal textarea { resize: vertical; }
 .email-modal form > small { color: var(--muted); font-size: 12px; text-align: right; }
 .email-send-button { justify-self: end; margin-top: 8px; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--green); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.email-modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 8px; }
+.email-modal-actions .email-send-button { margin-top: 0; }
+.email-modal-actions button:disabled, .email-modal-close:disabled { opacity: .65; cursor: not-allowed; }
+.email-cancel-button { margin-top: 0; padding: 9px 16px; border: 1px solid #cfdad3; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.email-form-feedback { margin: 5px 0; padding: 11px 13px; border-radius: 9px; font-size: 14px; line-height: 1.6; }
+.email-form-feedback.success { border: 1px solid #c8e8d2; background: #edf8ef; color: #08613c; }
+.email-form-feedback.error { border: 1px solid #f0caca; background: #fff2f2; color: #9d2929; }
 @media (max-width: 600px) {
   .screen-two-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .home-information.dashboard-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -510,6 +528,29 @@
   .email-modal { padding: 22px 16px; }
 }
 .award-list { gap: 6px; }
+/* Keep the state schemes view within one desktop viewport and give the scheme cards more room. */
+@media (min-width: 701px) {
+  .schemes-view-screen .schemes-page { gap: 7px; padding: 6px 18px 8px; }
+  .schemes-view-screen .schemes-hero { flex-basis: clamp(104px, 17vh, 150px); padding-top: 10px; padding-bottom: 10px; }
+  .schemes-view-screen .schemes-breadcrumb { flex-basis: 32px; }
+  .schemes-view-screen .schemes-layout { gap: 10px; }
+  .schemes-view-screen .schemes-layout > .featured-schemes { grid-template-rows: .82fr 1.18fr; gap: 7px; }
+  .schemes-view-screen .schemes-layout > .featured-schemes > .state-scheme-feature,
+  .schemes-view-screen .schemes-layout > .featured-schemes > .other-schemes { min-height: 0; }
+  .schemes-view-screen .state-scheme-feature > h2,
+  .schemes-view-screen .other-schemes > h2 { height: 38px; flex-basis: 38px; }
+  .schemes-view-screen .state-scheme-content { grid-template-columns: minmax(78px, .48fr) minmax(0, 1.15fr) minmax(125px, 1.2fr); gap: 10px; height: calc(100% - 38px); padding: 8px; }
+  .schemes-view-screen .state-emblem { max-height: 155px; padding: 8px; }
+  .schemes-view-screen .state-emblem img { width: 56%; height: 64%; }
+  .schemes-view-screen .state-emblem b { font-size: 12px; }
+  .schemes-view-screen .state-scheme-photo { max-height: 100%; }
+  .schemes-view-screen .schemes-help { gap: 7px; }
+  .schemes-view-screen .schemes-help h2 { min-height: 40px; }
+  .schemes-view-screen .schemes-help ul { gap: 7px; padding: 9px 10px 6px; }
+  .schemes-view-screen .schemes-help > section:first-child > a { min-height: 38px; margin-bottom: 8px; }
+  .schemes-view-screen .schemes-helpline { flex-basis: clamp(95px, 14vh, 120px); }
+  .schemes-view-screen .schemes-notice { flex-basis: 36px; }
+}
 .award-list > div { gap: 7px; }
 .award-list svg { width: 15px; height: 15px; }
 .award-list strong { overflow: visible; font-size: clamp(11px, 1vw, 13px); line-height: 1.35; text-overflow: clip; white-space: normal; }
